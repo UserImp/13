@@ -683,7 +683,7 @@ const t2Freeze=card.term2FreezeEnded?0:1;
 const t3Freeze=card.term3FreezeEnded?0:1;
 const getExtraShift=(t)=>{
 const ex=(card.extraFreezes&&card.extraFreezes[t])||(t===1&&card.extraFreeze?card.extraFreeze:null);
-return(ex&&ex.startDate&&Number(ex.hours)===24)?1:0;
+return(ex&&ex.startDate&&Number(ex.hours)===24&&!ex.endedEarly)?1:0;
 };
 const d1=getTermDayOffDates(card,1).length;
 const d2=getTermDayOffDates(card,2).length;
