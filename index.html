@@ -205,12 +205,12 @@ button:active:not(:disabled){transform:scale(.97)}
 <div class="container">
 <header>
 <h1>Сроки организаций</h1>
-<p>Лидер — 15 дней (до 3 сроков) · Старший Состав — 7 дней</p>
+<p>Лидер — 15 дней || Старший Состав — 7 дней</p>
 </header>
 <div class="top-bar">
 <div class="top-left">
 <div class="dropdown-wrapper" id="dropdownWrapper">
-<button id="mainAddBtn" class="btn-primary">+ Добавить</button>
+<button id="mainAddBtn" class="btn-primary">➕ Добавить</button>
 <div class="dropdown-menu" id="dropdownMenu">
 <button class="dropdown-item" data-action="org">Добавить организацию</button>
 <button class="dropdown-item" data-action="senior">Добавить Старший Состав</button>
@@ -895,7 +895,7 @@ function render(){
 updateMenuState();
 cardsContainer.innerHTML='';
 if(cards.length===0){
-cardsContainer.innerHTML='<div class="empty-state">Нажмите «+ Добавить», чтобы добавить организацию</div>';
+cardsContainer.innerHTML='<div class="empty-state">Нажми «➕ Добавить», чтобы добавить организацию</div>';
 return;
 }
 const todayStr=getTodayStr();
