@@ -43,10 +43,10 @@ button:active:not(:disabled){transform:scale(.97)}
 .modal-field{display:flex;flex-direction:column;gap:6px}
 .modal-field.hidden{display:none}
 .modal-field label{font-size:.8rem;color:var(--text-muted)}
-.modal select,.modal input[type="time"]{width:100%;background:var(--input-bg);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;font-size:.95rem;outline:none}
+.modal select,.modal input[type="time"],.modal input[type="date"]{width:100%;background:var(--input-bg);color:var(--text-main);border:1px solid var(--border-color);border-radius:8px;padding:10px 12px;font-size:.95rem;outline:none}
 .modal select{cursor:pointer}
-.modal select:focus,.modal input[type="time"]:focus{border-color:#8b5cf6}
-.modal input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer}
+.modal select:focus,.modal input[type="time"]:focus,.modal input[type="date"]:focus{border-color:#8b5cf6}
+.modal input[type="time"]::-webkit-calendar-picker-indicator,.modal input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .btn-secondary{background:#251e38;color:var(--text-muted);border:1px solid #3b2f5c;padding:8px 14px;font-size:.88rem}
 .btn-secondary:hover{color:var(--text-main);background:#32284d}
@@ -89,7 +89,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .org-name{font-size:.8rem;color:var(--text-muted);margin-top:5px}
 .btn-delete{background:transparent;color:var(--text-muted);padding:4px 8px;font-size:1rem;line-height:1}
 .btn-delete:hover{color:#ef4444}
-.card.locked .btn-delete,.card.locked .sub-delete,.card.locked .warn-actions,.card.locked .freeze-btn,.card.locked .dayoff-actions,.card.locked .btn-today{display:none}
+.card.locked .btn-delete,.card.locked .sub-delete,.card.locked .warn-actions,.card.locked .freeze-btn,.card.locked .dayoff-actions,.card.locked .btn-today,.card.locked .term-next-btn,.card.locked .term-undo-btn{display:none}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.8rem;color:var(--text-muted)}
 .nick-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -111,6 +111,10 @@ button:active:not(:disabled){transform:scale(.97)}
 .rank-badge{background:#251e38;border:1px solid #3b2f5c;color:#c4b5fd;font-size:.73rem;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;line-height:1.2}
 .term-pill{display:inline-flex;align-items:center;gap:4px;background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.38);color:#ddd6fe;font-size:.73rem;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;line-height:1.2}
 .term-pill.max-term{background:rgba(251,191,36,.15);border-color:rgba(251,191,36,.4);color:#fcd34d}
+.term-next-btn{background:rgba(139,92,246,.18);color:#ddd6fe;border:1px solid rgba(139,92,246,.42);border-radius:6px;padding:4px 8px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.term-next-btn:hover{background:rgba(139,92,246,.32);color:#fff}
+.term-undo-btn{background:rgba(248,113,113,.14);color:#fca5a5;border:1px solid rgba(248,113,113,.3);border-radius:6px;padding:4px 7px;font-size:.72rem;font-weight:600}
+.term-undo-btn:hover{background:rgba(248,113,113,.28)}
 .rank-select{appearance:none;-webkit-appearance:none;-moz-appearance:none;background:#251e38;border:1px solid #3b2f5c;color:#c4b5fd;font-size:.78rem;font-weight:600;padding:6px 10px;border-radius:7px;outline:none;cursor:pointer;text-align:center;flex-shrink:0}
 .rank-select option{background:#191624;color:#f8fafc}
 .rank-select:focus{border-color:#8b5cf6}
@@ -119,6 +123,11 @@ button:active:not(:disabled){transform:scale(.97)}
 .rank-select.rank-gold:focus{border-color:#fbbf24}
 .date-input-row{display:flex;align-items:center;gap:6px}
 .date-input-row input[type="date"]{flex:1;min-width:0}
+.date-input-row input[type="time"]{background:var(--input-bg);border:1px solid var(--border-color);border-radius:8px;padding:9px 10px;color:var(--text-main);font-size:.95rem;outline:none;width:105px;flex-shrink:0}
+.date-input-row input[type="time"]:focus{border-color:#8b5cf6}
+.date-input-row input[type="time"]:disabled{opacity:.85;cursor:default;border-color:rgba(45,37,68,.6)}
+.date-input-row input[type="time"]::-webkit-calendar-picker-indicator{filter:invert(1);cursor:pointer}
+.date-input-row input[type="time"]:disabled::-webkit-calendar-picker-indicator{opacity:.3;pointer-events:none}
 .btn-today{background:#251e38;color:#c4b5fd;border:1px solid #3b2f5c;border-radius:8px;padding:9px 12px;font-size:.82rem;white-space:nowrap;flex-shrink:0}
 .btn-today:hover{background:#32284d;border-color:#8b5cf6;color:#fff}
 .field input[type="date"]{background:var(--input-bg);border:1px solid var(--border-color);border-radius:8px;padding:9px 12px;color:var(--text-main);font-size:.95rem;outline:none;width:100%}
@@ -218,7 +227,7 @@ button:active:not(:disabled){transform:scale(.97)}
 <footer class="footer-credits">
 <div class="footer-line">
 <span>По вопросам и предложениям пишите мне в</span>
-<a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="discord-link">
+<a href="https://discord.com/users/" target="_blank" rel="noopener noreferrer" class="discord-link">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
 <span>Discord.</span>
 </a>
@@ -275,21 +284,42 @@ button:active:not(:disabled){transform:scale(.97)}
 <div class="modal-backdrop" id="freezeBackdrop">
 <div class="modal">
 <div class="modal-header">
-<div class="modal-title">Взять мороз организации</div>
+<div class="modal-title" id="freezeModalTitle">Взять мороз организации</div>
 <button class="modal-close" id="freezeClose">✕</button>
 </div>
-<div class="modal-text">Доступно 1 раз за каждый 15-дневный срок Лидера. Выберите длительность мороза:</div>
+<div class="modal-text" id="freezeModalDesc">Доступно 1 раз за каждый 15-дневный срок Лидера (замораживает организацию, но не продлевает сроки Лидера и СС). Выберите длительность, дату и время начала:</div>
 <div class="freeze-choice-row" id="freezeChoiceRow">
 <button type="button" class="freeze-choice-btn" data-hours="12">12 часов</button>
 <button type="button" class="freeze-choice-btn active" data-hours="24">24 часа</button>
 </div>
-<div class="modal-field hidden" id="freezeTimeField">
-<label>Время начала мороза (МСК)</label>
+<div class="modal-field" id="freezeTimeField">
+<label id="freezeTimeLabel">Дата и время начала мороза (МСК)</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<input type="date" id="freezeStartDateInput">
 <input type="time" id="freezeStartTimeInput">
+</div>
 </div>
 <div class="modal-actions">
 <button class="btn-secondary" id="freezeCancel">Отмена</button>
 <button class="btn-primary" id="freezeConfirm">Активировать</button>
+</div>
+</div>
+</div>
+<div class="modal-backdrop" id="dayOffBackdrop">
+<div class="modal">
+<div class="modal-header">
+<div class="modal-title">Добавить отгул Лидера</div>
+<button class="modal-close" id="dayOffClose">✕</button>
+</div>
+<div class="modal-text" id="dayOffModalDesc">Выбери дату отгула (продлевает срок на +1 день, не более 2 подряд и до 5 отгулов за срок):</div>
+<div class="modal-field">
+<label>Дата отгула</label>
+<input type="date" id="dayOffDateInput">
+</div>
+<div id="dayOffModalErr" class="backup-msg err"></div>
+<div class="modal-actions">
+<button class="btn-secondary" id="dayOffCancel">Отмена</button>
+<button class="btn-primary" id="dayOffConfirm">Добавить</button>
 </div>
 </div>
 </div>
@@ -330,15 +360,15 @@ const ORGANIZATIONS=[
 const FAQ_ITEMS=[
 {
 title:'Сроки Лидера и Старшего Состава',
-text:'Срок Лидера составляет 15 дней (максимум 3 срока подряд = 45 зачётных дней, после чего лидер уходит с поста). Переход на 2 и 3 срок считается автоматически.\nСрок Старшего Состава (8–9 ранги) составляет 7 дней с даты назначения (независимо от того, поставлен он по обзвону или по доверию).'
+text:'Срок Лидера составляет 15 дней (максимум 3 срока подряд). Переход на 2-й и 3-й срок оформляется кнопкой «Перевести на 2/3 срок» с указанием фактических даты и времени перевода из новости Discord.\nСрок Старшего Состава (8–9 ранги) составляет 7 дней с даты назначения (независимо от того, поставлен он по обзвону или по доверию).'
 },
 {
 title:'Как работает мороз организации',
-text:'Мороз на 24 часа даётся автоматически при назначении Лидера на пост, а также в начале 2-го и 3-го срока (мороз можно снять досрочно).\nДополнительно 1 раз за каждый свой 15-дневный срок Лидер может взять мороз на 12 или 24 часа. Для Старшего Состава учитывается только начальный 24-часовой мороз, если он назначен в первый день Лидера.'
+text:'В 1-е сутки каждого срока Лидера (на 1, 2 и 3 сроках) у организации действует мороз ровно 24 часа с момента назначения или перевода на новый срок, но эти сутки учитываются в срок Лидера (срок не продлевается).\nДополнительно 1 раз за каждый из 3 сроков Лидер может взять мороз на 12 или 24 часа с выбором даты и времени — он замораживает только организацию и также не учитывается в срок Лидера.\nНи стартовый, ни дополнительный мороз не влияют на срок Старшего Состава (у СС всегда свой срок в 7 дней).'
 },
 {
 title:'Система отгулов Лидера',
-text:'На каждом из 3 сроков Лидер может взять до 5 отгулов (не более 2 отгулов подряд). При переходе на новый срок лимит отгулов обновляется до 0/5, а отгулы прошлых сроков не переходят на новый.\nВо время мороза брать отгулы нельзя.'
+text:'На каждом из 3 сроков Лидер может взять до 5 отгулов с выбором даты (не более 2 отгулов подряд). При переходе на новый срок лимит отгулов обновляется до 0/5, а отгулы прошлых сроков не переходят на новый.\nВо время мороза брать отгулы нельзя.'
 },
 {
 title:'Система выговоров',
@@ -359,6 +389,8 @@ let cards=JSON.parse(localStorage.getItem(STORAGE_KEY))||[];
 let currentAction=null;
 let pendingDelete=null;
 let pendingFreezeOrgId=null;
+let pendingFreezeMode='extra';
+let pendingDayOffOrgId=null;
 let selectedFreezeHours=24;
 const mainAddBtn=document.getElementById('mainAddBtn');
 const dropdownMenu=document.getElementById('dropdownMenu');
@@ -384,12 +416,22 @@ const confirmClose=document.getElementById('confirmClose');
 const confirmCancel=document.getElementById('confirmCancel');
 const confirmOk=document.getElementById('confirmOk');
 const freezeBackdrop=document.getElementById('freezeBackdrop');
+const freezeModalTitle=document.getElementById('freezeModalTitle');
+const freezeModalDesc=document.getElementById('freezeModalDesc');
 const freezeChoiceRow=document.getElementById('freezeChoiceRow');
 const freezeTimeField=document.getElementById('freezeTimeField');
+const freezeTimeLabel=document.getElementById('freezeTimeLabel');
+const freezeStartDateInput=document.getElementById('freezeStartDateInput');
 const freezeStartTimeInput=document.getElementById('freezeStartTimeInput');
 const freezeClose=document.getElementById('freezeClose');
 const freezeCancel=document.getElementById('freezeCancel');
 const freezeConfirm=document.getElementById('freezeConfirm');
+const dayOffBackdrop=document.getElementById('dayOffBackdrop');
+const dayOffDateInput=document.getElementById('dayOffDateInput');
+const dayOffModalErr=document.getElementById('dayOffModalErr');
+const dayOffClose=document.getElementById('dayOffClose');
+const dayOffCancel=document.getElementById('dayOffCancel');
+const dayOffConfirm=document.getElementById('dayOffConfirm');
 const faqBtn=document.getElementById('faqBtn');
 const faqBackdrop=document.getElementById('faqBackdrop');
 const faqList=document.getElementById('faqList');
@@ -499,19 +541,42 @@ selectedFreezeHours=hours;
 freezeChoiceRow.querySelectorAll('.freeze-choice-btn').forEach(btn=>{
 btn.classList.toggle('active',Number(btn.dataset.hours)===hours);
 });
-if(hours===12){
+freezeStartDateInput.value=getTodayStr();
+freezeStartDateInput.max=getTodayStr();
 freezeStartTimeInput.value=getMoscowTimeStr();
-freezeTimeField.classList.remove('hidden');
-}else{
-freezeTimeField.classList.add('hidden');
 }
-}
-function openFreezeModal(orgId){
+function openFreezeModal(orgId,mode='extra'){
 pendingFreezeOrgId=orgId;
+pendingFreezeMode=mode;
+if(mode==='nextTerm'){
+const card=cards.find(c=>c.orgId===orgId);
+const curTerm=card&&Array.isArray(card.termStarts)&&card.termStarts.length===2?3:2;
+freezeModalTitle.textContent=`Перевод на ${curTerm} срок`;
+freezeModalDesc.textContent='Укажите дату и время перевода из новости Discord (сразу включится стартовый мороз 24ч, срок Лидера не продлевается):';
+freezeChoiceRow.classList.add('hidden');
+freezeTimeLabel.textContent='Дата и время перевода (МСК)';
+freezeConfirm.textContent='Перевести';
 setFreezeHours(24);
+}else{
+freezeModalTitle.textContent='Взять мороз организации';
+freezeModalDesc.textContent='Доступно 1 раз за каждый 15-дневный срок Лидера (замораживает организацию, но не продлевает сроки Лидера и СС). Выберите длительность, дату и время начала:';
+freezeChoiceRow.classList.remove('hidden');
+freezeTimeLabel.textContent='Дата и время начала мороза (МСК)';
+freezeConfirm.textContent='Активировать';
+setFreezeHours(24);
+}
 freezeBackdrop.classList.add('open');
 }
 function closeFreezeModal(){freezeBackdrop.classList.remove('open');pendingFreezeOrgId=null}
+function openDayOffModal(orgId){
+pendingDayOffOrgId=orgId;
+const todayStr=getTodayStr();
+dayOffDateInput.value=todayStr;
+dayOffDateInput.max=todayStr;
+dayOffModalErr.textContent='';
+dayOffBackdrop.classList.add('open');
+}
+function closeDayOffModal(){dayOffBackdrop.classList.remove('open');pendingDayOffOrgId=null}
 function renderFaq(){
 faqList.innerHTML='';
 FAQ_ITEMS.forEach((item,idx)=>{
@@ -614,19 +679,23 @@ const datePart=getTodayStr();
 const timePart=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 return new Date(`${datePart}T${timePart}+03:00`).getTime();
 }
-function getExtra12hInfo(extraObj){
-if(!extraObj||!extraObj.startDate||Number(extraObj.hours)!==12)return{active:false,untilText:''};
-if(extraObj.endedEarly)return{active:false,untilText:''};
-const startTime=extraObj.startTime||'00:00';
-const startMs=new Date(`${extraObj.startDate}T${startTime}:00+03:00`).getTime();
-const endMs=startMs+12*60*60*1000;
-const nowMs=getMoscowNowMs();
-if(nowMs>=endMs)return{active:false,untilText:''};
+function formatMskUntil(endMs){
 const endDateObj=new Date(endMs);
 const endTimeStr=endDateObj.toLocaleTimeString('en-GB',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'});
 const endDateStr=endDateObj.toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'});
 const nextDayNote=endDateStr!==getTodayStr()?' (завтра)':'';
-return{active:true,untilText:`до ${endTimeStr} МСК${nextDayNote}`};
+return`до ${endTimeStr} МСК${nextDayNote}`;
+}
+function getExtraFreezeInfo(extraObj){
+if(!extraObj||!extraObj.startDate)return{active:false,untilText:''};
+if(extraObj.endedEarly)return{active:false,untilText:''};
+const hours=Number(extraObj.hours)||12;
+const startTime=extraObj.startTime||'00:00';
+const startMs=new Date(`${extraObj.startDate}T${startTime}:00+03:00`).getTime();
+const endMs=startMs+hours*60*60*1000;
+const nowMs=getMoscowNowMs();
+if(nowMs<startMs||nowMs>=endMs)return{active:false,untilText:''};
+return{active:true,untilText:formatMskUntil(endMs)};
 }
 function formatTermWord(count){
 return`${count} срок`;
@@ -640,67 +709,52 @@ return card.dayOffDates.slice().sort();
 }
 return[];
 }
-function getConsecutiveDayOffStreak(dates){
-if(dates.length===0)return 0;
-const todayStr=getTodayStr();
-const now=getMoscowToday();
-const yest=new Date(now.getFullYear(),now.getMonth(),now.getDate()-1);
-const yestStr=`${yest.getFullYear()}-${String(yest.getMonth()+1).padStart(2,'0')}-${String(yest.getDate()).padStart(2,'0')}`;
-const set=new Set(dates);
-if(set.has(todayStr)){
-return set.has(yestStr)?2:1;
+function hasThreeConsecutiveDates(dates){
+if(dates.length<3)return false;
+const sorted=dates.slice().sort();
+for(let i=0;i<=sorted.length-3;i++){
+const[y1,m1,d1]=sorted[i].split('-').map(Number);
+const[y2,m2,d2]=sorted[i+1].split('-').map(Number);
+const[y3,m3,d3]=sorted[i+2].split('-').map(Number);
+const t1=new Date(y1,m1-1,d1).getTime();
+const t2=new Date(y2,m2-1,d2).getTime();
+const t3=new Date(y3,m3-1,d3).getTime();
+const day=24*60*60*1000;
+if(t2-t1===day&&t3-t2===day)return true;
 }
-if(set.has(yestStr)){
-const beforeYest=new Date(now.getFullYear(),now.getMonth(),now.getDate()-2);
-const beforeYestStr=`${beforeYest.getFullYear()}-${String(beforeYest.getMonth()+1).padStart(2,'0')}-${String(beforeYest.getDate()).padStart(2,'0')}`;
-return set.has(beforeYestStr)?2:1;
-}
-return 0;
+return false;
 }
 function getDayOffState(card,termNum){
 const dates=getTermDayOffDates(card,termNum);
 const used=dates.length;
 const todayStr=getTodayStr();
 const hasToday=dates.includes(todayStr);
-const streak=getConsecutiveDayOffStreak(dates);
-const blockedByStreak=!hasToday&&streak>=MAX_CONSECUTIVE_DAYOFFS;
-const canAdd=Boolean(card.startDate)&&!hasToday&&used<MAX_LEADER_DAYOFFS&&!blockedByStreak;
-return{dates,used,hasToday,streak,blockedByStreak,canAdd};
+const canAdd=Boolean(card.startDate)&&used<MAX_LEADER_DAYOFFS;
+return{dates,used,hasToday,canAdd};
 }
 function getLeaderTimeline(card){
 if(!card.startDate){
-return{termCount:1,totalFreezeDays:0,totalDayOffs:0,activeFreezeType:null,activeFreezeLabel:'',activeFreezeUntil:'',servedDays:0,daysUntilStart:0,extraUsedInTerm:false,extraHoursInTerm:0,extraFreezeDate:null};
+return{termCount:1,activeStartDate:'',activeStartTime:'00:00',activeDayOffs:0,totalFreezeDays:0,totalDayOffs:0,activeFreezeType:null,activeFreezeLabel:'',activeFreezeUntil:'',servedDays:0,daysUntilStart:0,extraUsedInTerm:false,extraHoursInTerm:0,extraFreezeDate:null,canAdvanceTerm:false,canUndoTerm:false};
 }
-const[year,month,day]=card.startDate.split('-').map(Number);
-const startDate=new Date(year,month-1,day);
-const today=getMoscowToday();
-const todayStr=getTodayStr();
-const rawCalDays=Math.floor((today.getTime()-startDate.getTime())/(1000*60*60*24));
-const daysUntilStart=rawCalDays<0?Math.abs(rawCalDays):0;
-const totalCalDays=Math.max(0,rawCalDays);
-const initFreeze=card.initFreezeEnded?0:1;
-const t2Freeze=card.term2FreezeEnded?0:1;
-const t3Freeze=card.term3FreezeEnded?0:1;
-const getExtraShift=(t)=>{
-const ex=(card.extraFreezes&&card.extraFreezes[t])||(t===1&&card.extraFreeze?card.extraFreeze:null);
-return(ex&&ex.startDate&&Number(ex.hours)===24&&!ex.endedEarly)?1:0;
-};
+const extraStarts=Array.isArray(card.termStarts)?card.termStarts:[];
+const termCount=Math.min(MAX_LEADER_TERMS,1+extraStarts.length);
+const activeTermObj=termCount>1?extraStarts[termCount-2]:null;
+const activeStartDate=activeTermObj?activeTermObj.date:card.startDate;
+const activeStartTime=activeTermObj?(activeTermObj.time||'00:00'):(card.startTime||'00:00');
+const startMs=new Date(`${activeStartDate}T${activeStartTime}:00+03:00`).getTime();
+const firstStartMs=new Date(`${card.startDate}T${card.startTime||'00:00'}:00+03:00`).getTime();
+const nowMs=getMoscowNowMs();
+const dayMs=24*60*60*1000;
+const rawDiffMs=nowMs-startMs;
+const daysUntilStart=rawDiffMs<0?Math.ceil(Math.abs(rawDiffMs)/dayMs):0;
 const d1=getTermDayOffDates(card,1).length;
 const d2=getTermDayOffDates(card,2).length;
 const d3=getTermDayOffDates(card,3).length;
-const term1EndCal=LEADER_TERM_DAYS+initFreeze+getExtraShift(1)+d1;
-const term2EndCal=term1EndCal+LEADER_TERM_DAYS+t2Freeze+getExtraShift(2)+d2;
-let termCount=1;
-if(totalCalDays>=term1EndCal){
-termCount=2;
-if(totalCalDays>=term2EndCal){
-termCount=3;
-}
-}
-let totalFreezeDays=initFreeze+getExtraShift(1);
+const activeDayOffs=getTermDayOffDates(card,termCount).length;
 let totalDayOffs=d1;
-if(termCount>=2){totalFreezeDays+=t2Freeze+getExtraShift(2);totalDayOffs+=d2}
-if(termCount>=3){totalFreezeDays+=t3Freeze+getExtraShift(3);totalDayOffs+=d3}
+if(termCount>=2)totalDayOffs+=d2;
+if(termCount>=3)totalDayOffs+=d3;
+const totalFreezeDays=0;
 const extraForTerm=(card.extraFreezes&&card.extraFreezes[termCount])||(termCount===1&&card.extraFreeze?card.extraFreeze:null);
 const extraUsedInTerm=Boolean(extraForTerm&&extraForTerm.startDate);
 const extraHoursInTerm=extraUsedInTerm?Number(extraForTerm.hours)||12:0;
@@ -708,31 +762,26 @@ const extraFreezeDate=extraUsedInTerm?extraForTerm.startDate:null;
 let extraActive=false;
 let activeFreezeUntil='';
 if(extraUsedInTerm&&!extraForTerm.endedEarly){
-if(extraHoursInTerm===12){
-const info12=getExtra12hInfo(extraForTerm);
-extraActive=info12.active;
-activeFreezeUntil=info12.untilText;
-}else{
-extraActive=extraForTerm.startDate===todayStr;
+const info=getExtraFreezeInfo(extraForTerm);
+extraActive=info.active;
+activeFreezeUntil=info.untilText;
 }
-}
+const termEndedFlag=termCount===1?card.initFreezeEnded:(termCount===2?card.term2FreezeEnded:card.term3FreezeEnded);
 let activeFreezeType=null;
 let activeFreezeLabel='';
-if(!card.initFreezeEnded&&rawCalDays===0){
-activeFreezeType='initial';
+if(!termEndedFlag&&rawDiffMs>=0&&rawDiffMs<dayMs){
+activeFreezeType=termCount===1?'initial':`term${termCount}`;
 activeFreezeLabel='❄️ Мороз (24ч)';
-}else if(termCount===2&&!card.term2FreezeEnded&&totalCalDays===term1EndCal){
-activeFreezeType='term2';
-activeFreezeLabel='❄️ Мороз (24ч)';
-}else if(termCount===3&&!card.term3FreezeEnded&&totalCalDays===term2EndCal){
-activeFreezeType='term3';
-activeFreezeLabel='❄️ Мороз (24ч)';
+activeFreezeUntil=formatMskUntil(startMs+dayMs);
 }else if(extraActive){
 activeFreezeType='extra';
 activeFreezeLabel=`❄️ Мороз (${extraHoursInTerm}ч)`;
 }
-const servedDays=rawCalDays<0?0:Math.min(LEADER_TERM_DAYS*MAX_LEADER_TERMS,Math.max(0,totalCalDays-totalFreezeDays-totalDayOffs));
-return{termCount,totalFreezeDays,totalDayOffs,activeFreezeType,activeFreezeLabel,activeFreezeUntil,servedDays,daysUntilStart,extraUsedInTerm,extraHoursInTerm,extraFreezeDate};
+const totalCalDays=Math.floor(Math.max(0,nowMs-firstStartMs)/dayMs);
+const servedDays=nowMs<firstStartMs?0:Math.min(LEADER_TERM_DAYS*MAX_LEADER_TERMS,Math.max(0,totalCalDays-totalDayOffs));
+const canAdvanceTerm=Boolean(card.startDate)&&termCount<MAX_LEADER_TERMS&&nowMs>=firstStartMs;
+const canUndoTerm=termCount>1;
+return{termCount,activeStartDate,activeStartTime,activeDayOffs,totalFreezeDays,totalDayOffs,activeFreezeType,activeFreezeLabel,activeFreezeUntil,servedDays,daysUntilStart,extraUsedInTerm,extraHoursInTerm,extraFreezeDate,canAdvanceTerm,canUndoTerm};
 }
 function formatServedDays(servedDays,dayOffCount=0){
 const mod10=servedDays%10;
@@ -740,7 +789,7 @@ const mod100=servedDays%100;
 let word='дней';
 if(mod10===1&&mod100!==11)word='день';
 else if(mod10>=2&&mod10<=4&&(mod100<10||mod100>=20))word='дня';
-const dayOffNote=dayOffCount>0?` (отгулов: ${dayOffCount})`:'';
+const dayOffNote=dayOffCount>0?` (Отгулов за всё время: <b>${dayOffCount}</b>)`:'';
 return`Общее время: ${servedDays} из 45 ${word}${dayOffNote}`;
 }
 function getCardFreezeState(card,timeline){
@@ -760,33 +809,24 @@ extraHoursInTerm:timeline.extraHoursInTerm,
 extraFreezeDate:timeline.extraFreezeDate
 };
 }
-function calculateTerm(dateStr,termDays,freezeState=null,extraShiftDays=0){
+function calculateTerm(dateStr,termDays,freezeState=null,extraShiftDays=0,timeStr=null){
 if(!dateStr)return null;
 const[year,month,day]=dateStr.split('-').map(Number);
 const shift=(freezeState?freezeState.shiftDays:0)+extraShiftDays;
+const isFrozen=freezeState?freezeState.isFrozen:false;
+const freezeLabel=freezeState?freezeState.freezeLabel:'';
 const endDate=new Date(year,month-1,day+shift+termDays);
 const formattedEnd=endDate.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'});
 const today=getMoscowToday();
 const startObj=new Date(year,month-1,day);
 const rawCal=Math.floor((today.getTime()-startObj.getTime())/(1000*60*60*24));
 const daysUntilStart=rawCal<0?Math.abs(rawCal):0;
-const isFrozen=freezeState?freezeState.isFrozen:false;
-const freezeLabel=freezeState?freezeState.freezeLabel:'';
 const diffTime=endDate.getTime()-today.getTime();
-const diffDays=Math.ceil(diffTime/(1000*60*60*24));
+const diffDays=Math.round(diffTime/(1000*60*60*24));
 return{formattedEnd,diffDays,isFrozen,freezeLabel,daysUntilStart};
 }
-function calculateSeniorTerm(person,card,termDays,freezeState){
+function calculateSeniorTerm(person,card,termDays){
 if(!person.startDate)return null;
-const isAssignedOnLeaderStart=Boolean(card.startDate&&person.startDate===card.startDate&&!card.initFreezeEnded);
-if(isAssignedOnLeaderStart){
-const isInitFrozen=Boolean(freezeState&&freezeState.isFrozen&&freezeState.freezeType==='initial');
-return calculateTerm(person.startDate,termDays,{
-isFrozen:isInitFrozen,
-freezeLabel:isInitFrozen?freezeState.freezeLabel:'',
-shiftDays:1
-});
-}
 return calculateTerm(person.startDate,termDays,null);
 }
 function formatDaysLeft(diffDays,isFrozen=false,freezeLabel='',isMaxTerm=false,daysUntilStart=0){
@@ -801,7 +841,7 @@ return{text:`Назначение через ${daysUntilStart} ${word}`,cls:'act
 }
 if(isFrozen)return{text:freezeLabel||'❄️ Мороз',cls:'freeze'};
 if(diffDays<0)return{text:isMaxTerm?'Уходит с поста':'Срок окончен',cls:'expired'};
-if(diffDays===0)return{text:isMaxTerm?'Сегодня уходит':'Сегодня конец',cls:'soon'};
+if(diffDays===0)return{text:isMaxTerm?'Сегодня уходит':'Завершится сегодня',cls:'soon'};
 const mod10=diffDays%10;
 const mod100=diffDays%100;
 let word='дней';
@@ -809,7 +849,7 @@ if(mod10===1&&mod100!==11)word='день';
 else if(mod10>=2&&mod10<=4&&(mod100<10||mod100>=20))word='дня';
 return{text:`Осталось: ${diffDays} ${word}`,cls:diffDays<=3?'soon':'active'};
 }
-function renderSubList(card,listKey,title,termDays,placeholder,freezeState){
+function renderSubList(card,listKey,title,termDays,placeholder){
 const list=card[listKey]||[];
 if(list.length===0)return'';
 const hasTerm=typeof termDays==='number'&&termDays>0;
@@ -838,7 +878,7 @@ if(hasTerm){
 const aType=person.assignType||'call';
 const modeCls=aType==='leader'?' is-freeze':'';
 const modeSelect=`<select class="mode-select${modeCls}" ${disAttr} data-org="${card.orgId}" data-list="${listKey}" data-pid="${person.id}" data-field="assignType"><option value="call" ${aType==='call'?'selected':''}>По обзвону</option><option value="leader" ${aType==='leader'?'selected':''}>По доверию</option></select>`;
-const term=calculateSeniorTerm(person,card,termDays,freezeState);
+const term=calculateSeniorTerm(person,card,termDays);
 let termInfo='';
 if(term){
 const badge=formatDaysLeft(term.diffDays,term.isFrozen,term.freezeLabel,false,term.daysUntilStart);
@@ -868,7 +908,7 @@ const dayOffState=getDayOffState(card,termCount);
 const freezeState=getCardFreezeState(card,timeline);
 const termText=formatTermWord(termCount);
 const isMaxTerm=termCount>=MAX_LEADER_TERMS;
-const term=calculateTerm(card.startDate,LEADER_TERM_DAYS*termCount,freezeState,timeline.totalDayOffs);
+const term=calculateTerm(timeline.activeStartDate,LEADER_TERM_DAYS,freezeState,timeline.activeDayOffs,timeline.activeStartTime);
 const cardEl=document.createElement('div');
 cardEl.className=`card${card.locked?' locked':''}${card.collapsed?' collapsed':''}`;
 const disAttr=card.locked?'disabled':'';
@@ -900,17 +940,19 @@ freezeControlHtml=`<div class="freeze-panel"><span class="freeze-status">Доп.
 freezeControlHtml=`<div class="freeze-panel"><span class="freeze-status used">Доп. мороз на ${termText} использован (${freezeState.extraHoursInTerm}ч)</span></div>`;
 }
 const canAddDayOff=dayOffState.canAdd&&!freezeState.isFrozen;
-const addHint=freezeState.isFrozen?'Нельзя брать отгулы во время мороза':(dayOffState.hasToday?'Сегодня отгул уже взят':(dayOffState.blockedByStreak?'Нельзя больше 2 отгулов подряд':(dayOffState.used>=MAX_LEADER_DAYOFFS?`Лимит 5 отгулов за ${termText} исчерпан`:'Взять отгул на сегодня (+1 день к концу срока)')));
-const streakTag=dayOffState.hasToday?'<span class="dayoff-streak">Сегодня отгул</span>':(dayOffState.blockedByStreak?'<span class="dayoff-streak">2 подряд</span>':'');
+const addHint=freezeState.isFrozen?'Нельзя брать отгулы во время мороза':(dayOffState.used>=MAX_LEADER_DAYOFFS?`Лимит 5 отгулов за ${termText} исчерпан`:'Добавить отгул с выбором даты (+1 день к концу срока)');
+const streakTag=dayOffState.hasToday?'<span class="dayoff-streak">Сегодня отгул</span>':'';
 const subBtnHtml=dayOffState.used>0?`<button type="button" class="dayoff-btn sub" title="Убрать последний отгул" data-org="${card.orgId}" data-daction="subDayOff">-1</button>`:'';
 dayOffControlHtml=`<div class="dayoff-panel"><span class="dayoff-status${dayOffState.used>=MAX_LEADER_DAYOFFS?' maxed':''}">🏖️ Отгулы (${termText}): ${dayOffState.used}/${MAX_LEADER_DAYOFFS}${streakTag}</span><span class="dayoff-actions"><button type="button" class="dayoff-btn" ${canAddDayOff?'':'disabled'} title="${addHint}" data-org="${card.orgId}" data-daction="addDayOff">+1 отгул</button>${subBtnHtml}</span></div>`;
 }
-const termPillHtml=`<span class="term-pill${isMaxTerm?' max-term':''}" title="Текущий срок Лидера определяется автоматически (максимум 3 срока)">${termText}</span>`;
+const nextTermBtnHtml=timeline.canAdvanceTerm?`<button type="button" class="term-next-btn" title="Перевести лидера на ${termCount+1} срок" data-org="${card.orgId}">→ ${termCount+1} срок</button>`:'';
+const undoTermBtnHtml=timeline.canUndoTerm?`<button type="button" class="term-undo-btn" title="Отменить переход на ${termCount} срок" data-org="${card.orgId}">↩</button>`:'';
+const termPillHtml=`<span class="term-pill${isMaxTerm?' max-term':''}" title="Текущий срок Лидера (максимум 3 срока)">${termText}</span>${nextTermBtnHtml}${undoTermBtnHtml}`;
 const summaryLeaderHtml=card.leaderName?`<span class="collapsed-leader" title="${card.leaderName}">${card.leaderName}</span>`:'';
 const leaderWarnHtml=renderWarnControls(card,card.orgId,null,Boolean(card.locked));
-const seniorHtml=renderSubList(card,'seniors','Старший Состав (7 дней)',SENIOR_TERM_DAYS,'Никнейм Старшего состава',freezeState);
-const membersHtml=renderSubList(card,'members','Участники организации',null,'Никнейм игрока',freezeState);
-cardEl.innerHTML=`<div class="card-header"><div class="header-info"><div class="header-top-line"><span class="org-tag" style="background-color:${org.color}">${org.tag}</span>${freezeHeaderBadge}<div class="collapsed-summary">${summaryLeaderHtml}${summaryBadgeHtml}</div></div><div class="org-name">${org.name}</div></div><div class="header-actions">${copyWarnBtnHtml}<button class="btn-toggle" title="${toggleTitle}" data-org="${card.orgId}">${toggleIcon}</button><button class="btn-lock" title="${lockTitle}" data-org="${card.orgId}">${lockIcon}</button><button class="btn-delete" ${disAttr} title="Удалить плашку" data-org="${card.orgId}">✕</button></div></div><div class="card-body"><div class="field"><label>Никнейм Лидера организации</label><div class="nick-row"><div class="nick-input-wrap"><input type="text" ${disAttr} placeholder="Например: Ivan_Ivanov" value="${card.leaderName||''}" data-org="${card.orgId}" data-field="leaderName">${leaderWarnHtml}</div><div class="leader-badges-row"><span class="rank-badge">10 ранг</span>${termPillHtml}</div></div></div><div class="field"><label>Назначен</label><div class="date-input-row"><input type="date" ${disAttr} max="${todayStr}" value="${card.startDate||''}" data-org="${card.orgId}" data-field="startDate"><button type="button" class="btn-today" title="Установить текущую дату (МСК)" data-org="${card.orgId}">Сегодня</button></div></div><div class="result-box">${termHtml}</div>${freezeControlHtml}${dayOffControlHtml}${seniorHtml}${membersHtml}</div>`;
+const seniorHtml=renderSubList(card,'seniors','Старший Состав (7 дней)',SENIOR_TERM_DAYS,'Никнейм Старшего состава');
+const membersHtml=renderSubList(card,'members','Участники организации',null,'Никнейм игрока');
+cardEl.innerHTML=`<div class="card-header"><div class="header-info"><div class="header-top-line"><span class="org-tag" style="background-color:${org.color}">${org.tag}</span>${freezeHeaderBadge}<div class="collapsed-summary">${summaryLeaderHtml}${summaryBadgeHtml}</div></div><div class="org-name">${org.name}</div></div><div class="header-actions">${copyWarnBtnHtml}<button class="btn-toggle" title="${toggleTitle}" data-org="${card.orgId}">${toggleIcon}</button><button class="btn-lock" title="${lockTitle}" data-org="${card.orgId}">${lockIcon}</button><button class="btn-delete" ${disAttr} title="Удалить плашку" data-org="${card.orgId}">✕</button></div></div><div class="card-body"><div class="field"><label>Никнейм Лидера организации</label><div class="nick-row"><div class="nick-input-wrap"><input type="text" ${disAttr} placeholder="Например: Ivan_Ivanov" value="${card.leaderName||''}" data-org="${card.orgId}" data-field="leaderName">${leaderWarnHtml}</div><div class="leader-badges-row"><span class="rank-badge">10 ранг</span>${termPillHtml}</div></div></div><div class="field"><label>Назначен (МСК)</label><div class="date-input-row"><input type="date" ${disAttr} max="${todayStr}" value="${card.startDate||''}" data-org="${card.orgId}" data-field="startDate"><input type="time" ${disAttr} value="${card.startTime||'00:00'}" data-org="${card.orgId}" data-field="startTime"><button type="button" class="btn-today" title="Установить текущую дату и время (МСК)" data-org="${card.orgId}">Сейчас</button></div></div><div class="result-box">${termHtml}</div>${freezeControlHtml}${dayOffControlHtml}${seniorHtml}${membersHtml}</div>`;
 cardsContainer.appendChild(cardEl);
 });
 }
@@ -932,7 +974,7 @@ const selectedOrgId=modalOrgSelect.value;
 if(!selectedOrgId||!currentAction)return;
 if(currentAction==='org'){
 if(!cards.some(c=>c.orgId===selectedOrgId)){
-cards.push({orgId:selectedOrgId,leaderName:'',startDate:'',writtenWarns:0,verbalWarns:0,locked:false,collapsed:false,initFreezeEnded:false,term2FreezeEnded:false,term3FreezeEnded:false,extraFreezes:{},dayOffsByTerm:{},seniors:[],members:[]});
+cards.push({orgId:selectedOrgId,leaderName:'',startDate:'',startTime:'00:00',termStarts:[],writtenWarns:0,verbalWarns:0,locked:false,collapsed:false,initFreezeEnded:false,term2FreezeEnded:false,term3FreezeEnded:false,extraFreezes:{},dayOffsByTerm:{},seniors:[],members:[]});
 }
 }else{
 const card=cards.find(c=>c.orgId===selectedOrgId);
@@ -982,17 +1024,56 @@ if(!pendingFreezeOrgId)return;
 const card=cards.find(c=>c.orgId===pendingFreezeOrgId);
 if(card&&!card.locked){
 const timeline=getLeaderTimeline(card);
+const todayStr=getTodayStr();
+const rawDate=freezeStartDateInput.value||todayStr;
+const startDate=rawDate>todayStr?todayStr:rawDate;
+const startTime=freezeStartTimeInput.value||getMoscowTimeStr();
+if(pendingFreezeMode==='nextTerm'){
+if(timeline.canAdvanceTerm){
+card.termStarts=Array.isArray(card.termStarts)?card.termStarts:[];
+card.termStarts.push({date:startDate,time:startTime});
+const newTerm=card.termStarts.length+1;
+if(newTerm===2)card.term2FreezeEnded=false;
+if(newTerm===3)card.term3FreezeEnded=false;
+save();
+}
+}else{
 const freezeState=getCardFreezeState(card,timeline);
 if(freezeState.canTakeExtra){
 card.extraFreezes=card.extraFreezes||{};
-const nowTime=getMoscowTimeStr();
-const rawTime=freezeStartTimeInput.value||nowTime;
-const startTime=selectedFreezeHours===12?(rawTime>nowTime?nowTime:rawTime):null;
-card.extraFreezes[timeline.termCount]={startDate:getTodayStr(),startTime,hours:selectedFreezeHours,endedEarly:false};
+card.extraFreezes[timeline.termCount]={startDate,startTime,hours:selectedFreezeHours,endedEarly:false};
 save();
 }
 }
+}
 closeFreezeModal();render();
+});
+dayOffClose.addEventListener('click',closeDayOffModal);
+dayOffCancel.addEventListener('click',closeDayOffModal);
+dayOffBackdrop.addEventListener('click',e=>{if(e.target===dayOffBackdrop)closeDayOffModal()});
+dayOffConfirm.addEventListener('click',()=>{
+if(!pendingDayOffOrgId)return;
+const card=cards.find(c=>c.orgId===pendingDayOffOrgId);
+if(card&&!card.locked){
+const timeline=getLeaderTimeline(card);
+const tNum=timeline.termCount;
+const st=getDayOffState(card,tNum);
+const dateVal=dayOffDateInput.value;
+if(!dateVal){dayOffModalErr.textContent='✕ Выбери дату отгула.';return}
+if(dateVal<timeline.activeStartDate){dayOffModalErr.textContent='✕ Дата не может быть раньше начала текущего срока.';return}
+if(st.dates.includes(dateVal)){dayOffModalErr.textContent='✕ На эту дату отгул уже добавлен.';return}
+if(st.used>=MAX_LEADER_DAYOFFS){dayOffModalErr.textContent='✕ Лимит 5 отгулов на этот срок исчерпан.';return}
+const nextDates=[...st.dates,dateVal].sort();
+if(hasThreeConsecutiveDates(nextDates)){dayOffModalErr.textContent='✕ Нельзя брать больше 2 отгулов подряд.';return}
+card.dayOffsByTerm=card.dayOffsByTerm||{};
+if(tNum===1&&Array.isArray(card.dayOffDates)&&!card.dayOffsByTerm[1]){
+card.dayOffsByTerm[1]=card.dayOffDates.slice();
+delete card.dayOffDates;
+}
+card.dayOffsByTerm[tNum]=nextDates;
+save();
+}
+closeDayOffModal();render();
 });
 faqBtn.addEventListener('click',()=>{
 renderFaq();
@@ -1060,7 +1141,8 @@ person[field]=val;save();if(field==='startDate')render();
 }else{
 if(card.locked)return;
 card[field]=val;
-if(field==='startDate'){
+if(field==='startDate'||field==='startTime'){
+card.termStarts=[];
 card.initFreezeEnded=false;
 card.term2FreezeEnded=false;
 card.term3FreezeEnded=false;
@@ -1070,7 +1152,7 @@ card.dayOffsByTerm={};
 card.dayOffDates=[];
 }
 save();
-if(field==='startDate')render();
+if(field==='startDate'||field==='startTime')render();
 }
 });
 cardsContainer.addEventListener('change',e=>{
@@ -1105,6 +1187,8 @@ if(todayBtn){
 const card=cards.find(c=>c.orgId===todayBtn.dataset.org);
 if(!card||card.locked)return;
 card.startDate=getTodayStr();
+card.startTime=getMoscowTimeStr();
+card.termStarts=[];
 card.initFreezeEnded=false;
 card.term2FreezeEnded=false;
 card.term3FreezeEnded=false;
@@ -1113,6 +1197,24 @@ card.extraFreeze=null;
 card.dayOffsByTerm={};
 card.dayOffDates=[];
 save();render();
+return;
+}
+const nextTermBtn=e.target.closest('.term-next-btn');
+if(nextTermBtn){
+const card=cards.find(c=>c.orgId===nextTermBtn.dataset.org);
+if(card&&!card.locked)openFreezeModal(card.orgId,'nextTerm');
+return;
+}
+const undoTermBtn=e.target.closest('.term-undo-btn');
+if(undoTermBtn){
+const card=cards.find(c=>c.orgId===undoTermBtn.dataset.org);
+if(card&&!card.locked&&Array.isArray(card.termStarts)&&card.termStarts.length>0){
+const removedTerm=card.termStarts.length+1;
+card.termStarts.pop();
+if(card.dayOffsByTerm)delete card.dayOffsByTerm[removedTerm];
+if(card.extraFreezes)delete card.extraFreezes[removedTerm];
+save();render();
+}
 return;
 }
 const toggleBtn=e.target.closest('.btn-toggle');
@@ -1147,7 +1249,7 @@ if(timeline.termCount===1&&card.extraFreeze)card.extraFreeze.endedEarly=true;
 }
 save();render();
 }else if(faction==='takeFreeze'){
-openFreezeModal(org);
+openFreezeModal(org,'extra');
 }
 return;
 }
@@ -1166,7 +1268,7 @@ card.dayOffsByTerm[1]=card.dayOffDates.slice();
 delete card.dayOffDates;
 }
 if(daction==='addDayOff'&&st.canAdd&&!freezeState.isFrozen){
-card.dayOffsByTerm[tNum]=[...st.dates,getTodayStr()];
+openDayOffModal(org);return;
 }else if(daction==='subDayOff'&&st.used>0){
 const copy=st.dates.slice();
 copy.pop();
