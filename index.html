@@ -51,6 +51,7 @@ button:active:not(:disabled){transform:scale(.97)}
 .btn-secondary{background:#251e38;color:var(--text-muted);border:1px solid #3b2f5c;padding:8px 14px;font-size:.88rem}
 .btn-secondary:hover{color:var(--text-main);background:#32284d}
 .freeze-choice-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.freeze-choice-row.hidden{display:none}
 .freeze-choice-btn{background:var(--input-bg);color:var(--text-main);border:1px solid var(--border-color);border-radius:9px;padding:12px 10px;font-size:.95rem;font-weight:600;text-align:center}
 .freeze-choice-btn:hover{border-color:rgba(56,189,248,.45)}
 .freeze-choice-btn.active{background:rgba(56,189,248,.16);border-color:#38bdf8;color:#7dd3fc;box-shadow:0 0 12px rgba(56,189,248,.18)}
@@ -550,7 +551,7 @@ pendingFreezeOrgId=orgId;
 pendingFreezeMode=mode;
 if(mode==='nextTerm'){
 const card=cards.find(c=>c.orgId===orgId);
-const curTerm=card&&Array.isArray(card.termStarts)&&card.termStarts.length===2?3:2;
+const curTerm=card&&Array.isArray(card.termStarts)?card.termStarts.length+2:2;
 freezeModalTitle.textContent=`Перевод на ${curTerm} срок`;
 freezeModalDesc.textContent='Укажите дату и время перевода из новости Discord (сразу включится стартовый мороз 24ч, срок Лидера не продлевается):';
 freezeChoiceRow.classList.add('hidden');
