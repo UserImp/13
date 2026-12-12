@@ -891,6 +891,16 @@ return card.dayOffDates.slice().sort();
 }
 return[];
 }
+function syncScheduledTransitionAfterDayOffChange(card,termNum,previousCount,newCount){
+if(!card||previousCount===newCount)return;
+const timeline=getLeaderTimeline(card);
+if(termNum!==timeline.termCount)return;
+const plan=card.termTransition;
+if(!plan||plan.term!==termNum)return;
+const shiftedDate=dateAddDays(plan.date,newCount-previousCount);
+const currentEndDate=dateAddDays(timeline.activeStartDate,LEADER_TERM_DAYS+timeline.activeDayOffs);
+plan.date=shiftedDate<currentEndDate?currentEndDate:shiftedDate;
+}
 function hasThreeConsecutiveDates(dates){
 const runLength=MAX_CONSECUTIVE_DAYOFFS+1;
 if(dates.length<runLength)return false;
@@ -1271,7 +1281,10 @@ dayOffConfirm.addEventListener('click',()=>{
   if(pendingDayOffDates.some(d=>d<=window.start||d>window.end)){dayOffModalErr.textContent='✕ Отгулы можно ставить только со 2-го дня до конца продлённого срока (каждый отгул добавляет 1 день).';return}
   if(hasThreeConsecutiveDates(pendingDayOffDates)){dayOffModalErr.textContent='✕ Нельзя брать больше 2 отгулов подряд.';return}
   card.dayOffsByTerm=card.dayOffsByTerm||{};if(tNum===1&&Array.isArray(card.dayOffDates)&&!card.dayOffsByTerm[1]){card.dayOffsByTerm[1]=card.dayOffDates.slice();delete card.dayOffDates;}
-  card.dayOffsByTerm[tNum]=pendingDayOffDates.slice().sort();save();
+  const previousDayOffCount=getTermDayOffDates(card,tNum).length;
+  card.dayOffsByTerm[tNum]=pendingDayOffDates.slice().sort();
+  syncScheduledTransitionAfterDayOffChange(card,tNum,previousDayOffCount,card.dayOffsByTerm[tNum].length);
+  save();
  }
  closeDayOffModal();render();
 });
@@ -1508,6 +1521,7 @@ openDayOffModal(org);return;
 const copy=st.dates.slice();
 copy.pop();
 card.dayOffsByTerm[tNum]=copy;
+syncScheduledTransitionAfterDayOffChange(card,tNum,st.used,copy.length);
 }
 save();render();return;
 }
@@ -1569,6 +1583,8 @@ function processScheduledTransitions(){
   if(!card.termTransition)return;
   const tl=getLeaderTimeline(card);const plan=card.termTransition;
   if(plan.term!==tl.termCount||tl.termCount>=MAX_LEADER_TERMS){card.termTransition=null;changed=true;return;}
+  const currentEndDate=dateAddDays(tl.activeStartDate,LEADER_TERM_DAYS+tl.activeDayOffs);
+  if(plan.date<currentEndDate){plan.date=currentEndDate;changed=true;}
   const due=moscowDateTimeToTimestamp(plan.date,plan.time);
   if(now>=due){card.termStarts=Array.isArray(card.termStarts)?card.termStarts:[];card.termStarts.push({date:plan.date,time:plan.time});
    const newTerm=card.termStarts.length+1;if(newTerm===2)card.term2FreezeEnded=false;if(newTerm===3)card.term3FreezeEnded=false;
