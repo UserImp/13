@@ -690,7 +690,7 @@ freezeBackdrop.classList.add('open');
 }
 function closeFreezeModal(){freezeBackdrop.classList.remove('open');pendingFreezeOrgId=null}
 function dateAddDays(dateStr,days){const [y,m,d]=dateStr.split('-').map(Number);const x=new Date(Date.UTC(y,m-1,d+days));return x.toISOString().slice(0,10)}
-function getTermWindow(card,timeline,dayOffCount=null){const count=dayOffCount===null?getTermDayOffDates(card,timeline.termCount).length:dayOffCount;return{start:timeline.activeStartDate,end:dateAddDays(timeline.activeStartDate,LEADER_TERM_DAYS-1+count)}}
+function getTermWindow(card,timeline,dayOffCount=null){const count=dayOffCount===null?getTermDayOffDates(card,timeline.termCount).length:dayOffCount;return{start:timeline.activeStartDate,end:dateAddDays(timeline.activeStartDate,LEADER_TERM_DAYS+count)}}
 function getTermStartInfo(card,termNum){
  if(termNum===1)return{date:card.startDate,time:card.startTime||'00:00'};
  const starts=Array.isArray(card.termStarts)?card.termStarts:[];
