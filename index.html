@@ -441,7 +441,6 @@ header h1{cursor:default;user-select:none}
 </div>
 </div>
 <script>
-// @ts-nocheck
 const ORGANIZATIONS=[
 {id:'pravo',tag:'[Пра-во]',name:'Правительство',color:'#22c55e',roleId:'0000000000000000000'},
 {id:'ufsb',tag:'[УФСБ]',name:'Федеральная Служба Безопасности',color:'#1e3a8a',roleId:'0000000000000000000'},
@@ -893,17 +892,19 @@ return card.dayOffDates.slice().sort();
 return[];
 }
 function hasThreeConsecutiveDates(dates){
-if(dates.length<3)return false;
+const runLength=MAX_CONSECUTIVE_DAYOFFS+1;
+if(dates.length<runLength)return false;
 const sorted=dates.slice().sort();
-for(let i=0;i<=sorted.length-3;i++){
-const[y1,m1,d1]=sorted[i].split('-').map(Number);
-const[y2,m2,d2]=sorted[i+1].split('-').map(Number);
-const[y3,m3,d3]=sorted[i+2].split('-').map(Number);
-const t1=new Date(y1,m1-1,d1).getTime();
-const t2=new Date(y2,m2-1,d2).getTime();
-const t3=new Date(y3,m3-1,d3).getTime();
-const day=24*60*60*1000;
-if(t2-t1===day&&t3-t2===day)return true;
+const toUtcDay=date=>{
+const[y,m,d]=date.split('-').map(Number);
+return Date.UTC(y,m-1,d)/86400000;
+};
+for(let i=0;i<=sorted.length-runLength;i++){
+let consecutive=true;
+for(let j=1;j<runLength;j++){
+if(toUtcDay(sorted[i+j])-toUtcDay(sorted[i+j-1])!==1){consecutive=false;break;}
+}
+if(consecutive)return true;
 }
 return false;
 }
@@ -960,8 +961,6 @@ activeFreezeUntil=formatMskUntil(startMs+dayMs);
 activeFreezeType='extra';
 activeFreezeLabel=`❄️ Мороз (${extraHoursInTerm}ч)`;
 }
-// Общее время: завершённые сроки + фактически прошедшая часть текущего.
-// Будущие отгулы не вычитаются заранее — только после наступления их даты.
 const completedTerms=Math.max(0,termCount-1);
 const activeElapsedDays=nowMs<startMs?0:Math.floor((nowMs-startMs)/dayMs);
 const todayMsk=getTodayStr();
@@ -1295,7 +1294,6 @@ manualTermSave.addEventListener('click',()=>{
  if(tl.termCount>=MAX_LEADER_TERMS)return;
  card.termStarts=Array.isArray(card.termStarts)?card.termStarts:[];
  card.termStarts.push({date,time});
- // Существующий план относился к предыдущему сроку; дальнейшее расписание можно задать отдельно.
  if(card.termTransition&&card.termTransition.term===tl.termCount)card.termTransition=null;
  const newTerm=card.termStarts.length+1;
  if(newTerm===2)card.term2FreezeEnded=false;
@@ -1580,13 +1578,12 @@ function processScheduledTransitions(){
  if(changed)save();return changed;
 }
 processScheduledTransitions();
-// Пасхалка: заголовок → подпись → заголовок → заголовок.
 (function setupSecretClicks(){
  const headerTitle=document.querySelector('header h1');
- const headerSubtitle=document.querySelector('header p');
+ const moscowClock=document.querySelector('.moscow-clock');
  const toast=document.getElementById('secretToast');
- if(!headerTitle||!headerSubtitle||!toast)return;
- const sequence=[headerTitle,headerSubtitle,headerTitle,headerTitle];
+ if(!headerTitle||!moscowClock||!toast)return;
+ const sequence=[headerTitle,moscowClock,headerTitle,moscowClock,moscowClock];
  let step=0,timer=null,hideTimer=null;
  function showSecret(){
   toast.classList.add('show');
@@ -1595,7 +1592,7 @@ processScheduledTransitions();
   step=0;
  }
  document.addEventListener('click',event=>{
-  const target=event.target.closest('header h1, header p');
+  const target=event.target.closest('header h1, .moscow-clock');
   if(!target)return;
   if(target===sequence[step]){
    step++;
@@ -1618,7 +1615,6 @@ if(currentMinute!==lastCheckedMinute||transitioned){lastCheckedMinute=currentMin
 setInterval(checkTimeChange,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkTimeChange()});
 
-// Небольшие часы внизу страницы: всегда показывают московское время.
 function updateMoscowClock(){
  const now=new Date();
  const time=document.getElementById('moscowClockTime');
